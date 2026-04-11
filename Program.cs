@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 
 List<int> moistureLevel = new List<int>();
 
@@ -11,7 +12,7 @@ int AddMoistureLevel()
     return moistureLevelNumber;
 }
 
-for (int i = 1; i < 6; i++)
+for (int i = 1; i < 8; i++)
 {
     Console.WriteLine("Please, enter the moisture level of the sector you're currently working in.");
     Console.WriteLine("Remember to enter just a number between 0 an 100");
@@ -47,4 +48,34 @@ for (int i = 1; i < 6; i++)
     }   
 
 }
+
+Console.Clear();
+
+int sumaTotal = 0;
+float promedio = 0;
+int humedadAlta = moistureLevel[0];
+int humedadBaja = moistureLevel[0];
+
+foreach ( int item in moistureLevel)
+{
+    sumaTotal += item;
+    if(item >= humedadAlta)
+    {
+        humedadAlta = item;
+    }
+    else if (item < humedadBaja)
+    {
+        humedadBaja = item;
+    }
+}
+//moistureLevel.ForEach(Console.WriteLine);
+Console.WriteLine("REPORTE DE HUMEDAD SEMANAL");
+//solo para comprobar la suma por el momento
+//Console.WriteLine(sumaTotal);
+promedio = sumaTotal/7f;
+Console.WriteLine("El promedio de humedad de la semana fue: " + promedio);
+Console.WriteLine("El nivel de humedad más alto registrado fue: " + humedadAlta);
+Console.WriteLine("El nivel de humedad más bajo registrado fue: " + humedadBaja);
+
+//aun no aplico el diagnostico final 
 
