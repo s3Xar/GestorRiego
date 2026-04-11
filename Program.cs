@@ -77,5 +77,15 @@ Console.WriteLine("El promedio de humedad de la semana fue: " + promedio);
 Console.WriteLine("El nivel de humedad más alto registrado fue: " + humedadAlta);
 Console.WriteLine("El nivel de humedad más bajo registrado fue: " + humedadBaja);
 
-//aun no aplico el diagnostico final 
-
+if(promedio < 40)
+{
+    Console.WriteLine("Alerta: Peligro de sequía. Activar riego urgente.");
+} 
+else if (promedio >= 40 && promedio <= 70)
+{
+    Console.WriteLine("Estado: Humedad óptima. No regar.");
+}
+else
+{
+    Console.WriteLine("Alerta: Peligro de pudrición por exceso de agua.");
+}
